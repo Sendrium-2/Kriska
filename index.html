@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>С Днём Рождения, Хеля!</title>
+    <style>
+        /* Стили для красивой анимации */
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #ff9a9e 0%, #fad0c4 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            overflow: hidden; /* Чтобы конфетти не создавало полос прокрутки */
+            position: relative;
+        }
+
+        .card {
+            background-color: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(5px);
+            padding: 40px 30px;
+            border-radius: 30px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+            max-width: 90%;
+            width: 500px;
+            margin: 20px;
+            z-index: 10;
+            animation: popIn 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: 2px solid rgba(255,255,255,0.5);
+        }
+
+        @keyframes popIn {
+            0% { transform: scale(0.2); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        h1 {
+            font-size: 3.5em;
+            color: #d44e6c;
+            margin: 0;
+            text-shadow: 2px 2px 0 #fff;
+        }
+
+        .birthday-girl {
+            font-size: 2.2em;
+            color: #b3415d;
+            font-weight: bold;
+            margin: 10px 0 0;
+            background: #fff7f9;
+            display: inline-block;
+            padding: 10px 30px;
+            border-radius: 50px;
+            box-shadow: inset 0 2px 5px rgba(0,0,0,0.05);
+        }
+
+        .message {
+            font-size: 1.3em;
+            color: #333;
+            line-height: 1.6;
+            margin: 25px 0;
+            background-color: rgba(255,255,255,0.4);
+            padding: 15px;
+            border-radius: 20px;
+        }
+
+        .heart {
+            color: #ff3366;
+            font-size: 3em;
+            animation: heartbeat 1.2s infinite ease-in-out;
+            display: inline-block;
+        }
+
+        @keyframes heartbeat {
+            0% { transform: scale(1); }
+            30% { transform: scale(1.2); }
+            50% { transform: scale(1.1); }
+            70% { transform: scale(1.25); }
+            100% { transform: scale(1); }
+        }
+
+        /* Стили для падающего конфетти */
+        .confetti {
+            position: absolute;
+            top: -10px;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none; /* Чтобы конфетти не мешало нажимать на кнопки */
+            z-index: 1;
+        }
+
+        .confetti-piece {
+            position: absolute;
+            width: 10px;
+            height: 20px;
+            background-color: #ffb3b3;
+            opacity: 0.7;
+            animation: fall 4s infinite linear;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(100vh) rotate(360deg);
+            }
+        }
+
+        .footer-note {
+            margin-top: 20px;
+            font-size: 1.1em;
+            color: #b3415d;
+            font-style: italic;
+        }
+        
+        .emoji-big {
+            font-size: 4rem;
+            margin: 10px 0;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Слой для конфетти (генерируется через JS) -->
+    <div class="confetti" id="confetti-container"></div>
+
+    <!-- Основная открытка -->
+    <div class="card">
+        <div class="emoji-big">🎉💰🎈</div>
+        <h1>С Днём Рождения!</h1>
+        <div class="birthday-girl">
+            Хеля ❤️
+        </div>
+        <div class="message">
+            Ага, попалась! Теперь твои деньги мои)<br>
+            С днём рождения, моя милая:3
+        </div>
+        <div class="heart">❤️</div>
+        <div class="footer-note">
+            От Яна с любовью
+        </div>
+    </div>
+
+    <script>
+        // Функция для создания падающего конфетти
+        function createConfetti() {
+            const container = document.getElementById('confetti-container');
+            const colors = ['#ff9a9e', '#fad0c4', '#ffb3b3', '#ffccf9', '#c1e1ff', '#fbf0b2'];
+
+            for (let i = 0; i < 70; i++) { // Количество частиц
+                const confettiPiece = document.createElement('div');
+                confettiPiece.classList.add('confetti-piece');
+
+                // Случайные стили для каждой частицы
+                const size = Math.random() * 15 + 5; // от 5px до 20px
+                const left = Math.random() * 100; // от 0% до 100%
+                const animationDuration = Math.random() * 3 + 2; // от 2 до 5 секунд
+                const delay = Math.random() * 5; // задержка начала
+                const backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                const borderRadius = Math.random() > 0.5 ? '50%' : '2px'; // иногда кружочки, иногда палочки
+
+                confettiPiece.style.width = size + 'px';
+                confettiPiece.style.height = (size * 1.5) + 'px';
+                confettiPiece.style.left = left + '%';
+                confettiPiece.style.animationDuration = animationDuration + 's';
+                confettiPiece.style.animationDelay = delay + 's';
+                confettiPiece.style.backgroundColor = backgroundColor;
+                confettiPiece.style.borderRadius = borderRadius;
+
+                container.appendChild(confettiPiece);
+            }
+        }
+
+        // Запускаем создание конфетти, когда страница загрузится
+        window.onload = createConfetti;
+    </script>
+</body>
+</html>
